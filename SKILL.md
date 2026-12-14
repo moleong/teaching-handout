@@ -383,10 +383,17 @@ python assets/upgrade-to-latex.py <html_path> --mapping <mapping.json>
 - 容器成為寬度限制時，裁 viewBox 可能放大內容；以實際渲染為準，不假設「只裁不放大」。
 - 深色簡報列印時覆寫所有圖色變數為紙面值，並檢查填充遮罩沒有遮斷導線或支承。
 
+### 圖內字體與宿主繼承
+
+- SVG `<text>` 若省略 `font-family`，會繼承頁面的無襯線中文字體，令物理變量變成黑體。宿主應在樣式表提供：
+  `svg.diagram text { font-family: "Times New Roman", "Microsoft JhengHei", "PingFang TC", serif; }`
+  使西文／希臘變量與數字使用 Times New Roman，中文標註自動回退至中文字體。
+- 尺寸標註線（長度／位移／高度）的畫法正本在 `physics-svg-figures/references/dimensions.md`；用戶對圖像畫法提出修正時，先繪製預覽圖供用戶確認，再寫入正式講義。
+
 ### 兩層驗收
 
-1. **圖本身**：確認繪圖 skill 已完成物理／拓撲、幾何、原圖、標註及例外驗收。
-2. **頁面整合**：在明暗主題、手機／平板／寬屏及列印檢查對比、縮放、多圖 ID、橫向溢出和分頁。
+1. **圖本身**：確認繪圖 skill 已完成物理／拓撲、幾何、原圖、標註（含尺寸線與線×線接觸點）及例外驗收。
+2. **頁面整合**：在明暗主題、手機／平板／寬屏及列印檢查對比、縮放、多圖 ID、橫向溢出和分頁，並以瀏覽器實測確認 SVG 變量字體為 Times New Roman。
 
 ## 互動規範
 
